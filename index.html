@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Portal FONE SEP — How to Print Your Payment Receipt</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-light: #ccfbf1;
+      --teal-bg: #f0fdfa;
+      --navy: #134e4a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --white: #ffffff;
+      --gray-bg: #f8fafc;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); line-height: 1.7; }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; color: var(--teal-dark); }
+
+    /* HEADER */
+    header { position: sticky; top: 0; z-index: 100; background: var(--white); border-bottom: 1px solid var(--border); box-shadow: 0 1px 6px rgba(0,0,0,0.06); }
+    .header-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; color: var(--navy); text-decoration: none; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    nav a { padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; font-weight: 500; color: var(--muted); transition: background 0.15s, color 0.15s; }
+    nav a:hover { background: var(--teal-bg); color: var(--teal-dark); text-decoration: none; }
+
+    /* HERO */
+    .hero { background: linear-gradient(135deg, var(--teal-bg) 0%, #e0f7f4 100%); padding: 80px 24px 72px; text-align: center; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; color: var(--navy); line-height: 1.2; margin-bottom: 8px; }
+    .hero h1 span { color: var(--teal); }
+    .hero p { max-width: 720px; margin: 20px auto 32px; font-size: 1.05rem; color: var(--muted); }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { padding: 12px 28px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary { background: var(--teal); color: #fff; border: 2px solid var(--teal); }
+    .btn-primary:hover { background: var(--teal-dark); border-color: var(--teal-dark); text-decoration: none; color: #fff; }
+    .btn-outline { background: transparent; color: var(--teal-dark); border: 2px solid var(--teal); }
+    .btn-outline:hover { background: var(--teal-light); text-decoration: none; }
+
+    /* SECTIONS */
+    section { padding: 64px 24px; }
+    section:nth-child(even) { background: var(--gray-bg); }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+    .lead { font-size: 1rem; color: var(--muted); max-width: 640px; margin-bottom: 40px; }
+
+    /* TWO COL INFO CARDS */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+    .info-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    .info-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .info-card h3 .ic { width: 28px; height: 28px; background: var(--teal-light); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+    .info-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .info-card ul li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.9rem; color: var(--text); }
+    .info-card ul li::before { content: "✓"; background: var(--teal); color: #fff; border-radius: 50%; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; margin-top: 2px; }
+
+    /* TABLE */
+    .req-table { width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--white); }
+    .req-table thead { background: var(--teal); color: #fff; }
+    .req-table thead th { padding: 14px 20px; text-align: left; font-size: 0.875rem; font-weight: 600; }
+    .req-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+    .req-table tbody tr:last-child { border-bottom: none; }
+    .req-table tbody tr:hover { background: var(--teal-bg); }
+    .req-table td { padding: 14px 20px; font-size: 0.9rem; }
+    .req-table td:first-child { font-weight: 600; color: var(--navy); }
+
+    /* STEPS */
+    .steps { display: flex; flex-direction: column; gap: 24px; }
+    .step-card { display: flex; gap: 24px; background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 28px; align-items: flex-start; transition: box-shadow 0.15s, border-color 0.15s; }
+    .step-card:hover { box-shadow: 0 4px 20px rgba(13,148,136,0.1); border-color: var(--teal); }
+    .step-num { width: 48px; height: 48px; background: var(--teal); color: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 800; flex-shrink: 0; }
+    .step-body h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .step-body p { font-size: 0.9rem; color: var(--muted); }
+    .step-tip { margin-top: 12px; background: var(--teal-bg); border-left: 3px solid var(--teal); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 0.875rem; color: var(--text); }
+    .step-tip strong { color: var(--teal-dark); }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag { background: var(--teal-light); color: var(--teal-dark); border-radius: 20px; padding: 3px 10px; font-size: 0.78rem; font-weight: 500; }
+
+    /* ACCORDION */
+    .accordion { display: flex; flex-direction: column; gap: 12px; }
+    .acc-item { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--white); }
+    .acc-header { width: 100%; text-align: left; background: none; border: none; padding: 18px 24px; font-size: 0.95rem; font-weight: 600; color: var(--navy); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .acc-header:hover { background: var(--teal-bg); }
+    .acc-header .icon-wrap { display: flex; align-items: center; gap: 10px; }
+    .acc-header .prob-icon { width: 32px; height: 32px; background: #fee2e2; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .acc-chevron { font-size: 1.1rem; color: var(--teal); transition: transform 0.25s; flex-shrink: 0; }
+    .acc-item.open .acc-chevron { transform: rotate(180deg); }
+    .acc-body { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 24px; }
+    .acc-item.open .acc-body { max-height: 300px; padding: 0 24px 18px; }
+    .acc-body ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .acc-body ul li { display: flex; gap: 8px; font-size: 0.875rem; color: var(--muted); }
+    .acc-body ul li::before { content: "•"; color: var(--teal); font-size: 1.2rem; line-height: 1.4; }
+
+    /* FEATURE CARDS */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+    .feat-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .feat-card .icon-circle { width: 44px; height: 44px; background: var(--teal-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+    .feat-card h4 { font-size: 0.95rem; font-weight: 700; color: var(--navy); }
+    .feat-card p { font-size: 0.85rem; color: var(--muted); }
+
+    /* SECURITY */
+    .security-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+    .sec-card { background: var(--navy); color: var(--white); border-radius: 12px; padding: 22px; display: flex; gap: 12px; align-items: flex-start; }
+    .sec-card .s-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+    .sec-card h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+    .sec-card p { font-size: 0.8rem; color: rgba(255,255,255,0.7); }
+
+    /* CONCLUSION */
+    .conclusion { background: linear-gradient(135deg, var(--teal), var(--teal-dark)); color: #fff; border-radius: 16px; padding: 40px; text-align: center; margin-top: 48px; }
+    .conclusion h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 12px; }
+    .conclusion p { font-size: 0.95rem; opacity: 0.9; max-width: 600px; margin: 0 auto 24px; }
+    .conclusion a.btn-white { background: #fff; color: var(--teal-dark); padding: 12px 28px; border-radius: 8px; font-weight: 700; display: inline-block; }
+    .conclusion a.btn-white:hover { background: var(--teal-light); text-decoration: none; }
+
+    /* TIPS */
+    .tips-list { display: flex; flex-direction: column; gap: 12px; max-width: 600px; }
+    .tip-row { display: flex; align-items: center; gap: 14px; background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; }
+    .tip-row .tip-num { width: 32px; height: 32px; background: var(--teal); color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; flex-shrink: 0; }
+    .tip-row p { font-size: 0.9rem; color: var(--text); }
+
+    /* FOOTER */
+    footer { background: var(--navy); color: rgba(255,255,255,0.85); padding: 48px 24px 28px; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 32px; margin-bottom: 36px; }
+    .footer-brand h3 { color: #fff; font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .footer-brand p { font-size: 0.85rem; opacity: 0.75; max-width: 280px; }
+    .footer-nav h4 { color: #fff; font-weight: 600; margin-bottom: 12px; font-size: 0.9rem; }
+    .footer-nav ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-nav ul li a { font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+    .footer-nav ul li a:hover { color: var(--teal-light); text-decoration: none; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 20px; text-align: center; font-size: 0.8rem; opacity: 0.55; }
+
+    @media (max-width: 600px) {
+      nav { display: none; }
+      .step-card { flex-direction: column; }
+      .step-num { width: 40px; height: 40px; font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#hero" class="logo">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 4H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5l5 5v11a2 2 0 0 1-2 2z"/>
+      </svg>
+      Mi Portal FONE SEP
+    </a>
+    <nav>
+      <a href="#what-is">What Is a Receipt?</a>
+      <a href="#requirements">Requirements</a>
+      <a href="#steps">Step-by-Step</a>
+      <a href="#problems">Problems</a>
+      <a href="#tips">Tips</a>
+      <a href="#why">Why FONE?</a>
+      <a href="#security">Security</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <p class="section-label">Official Guide — Mi Portal FONE SEP</p>
+  <h1>How to Print Your<br><span>Payment Receipt</span></h1>
+  <p>Teachers and education employees in Mexico use the Mi Portal FONE SEP Official Portal to access payroll information online. This guide explains the complete process so you can print your <strong>talón de pago</strong> from Mi Portal FONE without confusion.</p>
+  <div class="hero-btns">
+    <a href="#steps" class="btn btn-primary">Read the Guide &rarr;</a>
+    <a href="https://fonemiportalsep.com.mx" target="_blank" rel="noopener" class="btn btn-outline">Visit Official Portal</a>
+  </div>
+</section>
+
+<!-- WHAT IS A PAYMENT RECEIPT -->
+<section id="what-is">
+  <div class="container">
+    <p class="section-label">Understanding Your Document</p>
+    <h2>What Is a Payment Receipt?</h2>
+    <p class="lead">A payment receipt, also called a <strong>talón de pago</strong>, is an official payroll document that shows salary-related information for SEP employees.</p>
+    <div class="two-col">
+      <div class="info-card">
+        <h3><span class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#0d9488" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"/></svg></span>The receipt contains:</h3>
+        <ul>
+          <li>Employee information</li>
+          <li>Payment period</li>
+          <li>Salary details</li>
+          <li>Deductions</li>
+          <li>Bonuses</li>
+          <li>Payroll references</li>
+          <li>Official payment records</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3><span class="ic"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#0d9488" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>Employees use receipts for:</h3>
+        <ul>
+          <li>Personal records</li>
+          <li>Loan applications</li>
+          <li>Administrative verification</li>
+          <li>Financial documentation</li>
+          <li>Employment-related processes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section id="requirements">
+  <div class="container">
+    <p class="section-label">Before You Begin</p>
+    <h2>Requirements Before Printing</h2>
+    <p class="lead">Make sure you have everything ready before accessing your receipt to avoid interruptions.</p>
+    <table class="req-table">
+      <thead><tr><th>Requirement</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Active Mi Portal FONE account</td><td>Needed for login access</td></tr>
+        <tr><td>CURP and password</td><td>Required for authentication</td></tr>
+        <tr><td>Stable internet connection</td><td>Prevents loading interruptions</td></tr>
+        <tr><td>PDF viewer</td><td>Opens downloaded receipts</td></tr>
+        <tr><td>Printer access</td><td>Needed for physical copies</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section id="steps">
+  <div class="container">
+    <p class="section-label">Complete Walkthrough</p>
+    <h2>Step-by-Step Guide to Print Your Receipt</h2>
+    <p class="lead">Follow these 7 steps carefully to successfully download and print your payment receipt.</p>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Visit the Official Mi Portal FONE Website</h3>
+          <p>Open <a href="https://fonemiportalsep.com.mx" target="_blank">fonemiportalsep.com.mx</a> using your browser. Always use the official website because unofficial pages may show outdated information, cause login problems, or put your personal data at risk.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Log In to Your Account</h3>
+          <p>Enter your <strong>CURP</strong> and your <strong>password</strong>, then click the login button to access your dashboard.</p>
+          <div class="step-tip"><strong>Tips for Successful Login:</strong> Enter your CURP carefully &mdash; check uppercase and lowercase letters, avoid extra spaces, and use a stable internet connection.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Locate the Payment Receipt Section</h3>
+          <p>After logging in, search for the payroll or payment receipt section inside the dashboard. Depending on portal updates, the section may appear as:</p>
+          <div class="tag-list">
+            <span class="tag">Talones de Pago</span>
+            <span class="tag">Recibos</span>
+            <span class="tag">Comprobante de Pago</span>
+            <span class="tag">Payroll Documents</span>
+          </div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Select the Receipt You Want to Print</h3>
+          <p>The portal displays receipts organized by <strong>year</strong>, <strong>month</strong>, and <strong>payment period</strong>. Choose the correct receipt carefully before downloading — many users accidentally print the wrong payroll period.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h3>Download the Receipt in PDF Format</h3>
+          <p>Click the download option next to the selected payment receipt. PDFs preserve formatting, maintain official layout, print correctly, and work across different devices. Wait for the file to finish downloading completely.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <h3>Open the Downloaded Receipt</h3>
+          <p>Locate the downloaded PDF file on your device. Check if the document opens correctly, confirm all information is visible, and review payment details carefully.</p>
+          <div class="step-tip">If the file appears blank or corrupted, download it again from the portal.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">7</div>
+        <div class="step-body">
+          <h3>Print Your Payment Receipt</h3>
+          <p>Open the PDF and click the print option. Select the correct printer, check paper size settings, preview the document layout, and ensure text appears clearly. Keeping both digital and printed copies is recommended.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMON PROBLEMS -->
+<section id="problems">
+  <div class="container">
+    <p class="section-label">Troubleshooting</p>
+    <h2>Common Problems When Printing</h2>
+    <p class="lead">Click on a problem below to see the solutions.</p>
+    <div class="accordion">
+      <div class="acc-item open">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span class="icon-wrap"><span class="prob-icon">📄</span>Payment Receipt Does Not Appear</span>
+          <span class="acc-chevron">⌄</span>
+        </button>
+        <div class="acc-body"><ul>
+          <li>The payroll period may be unavailable or not yet processed.</li>
+          <li>The system may not have updated yet.</li>
+          <li>The portal may be under maintenance — try again later.</li>
+        </ul></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span class="icon-wrap"><span class="prob-icon">📁</span>PDF File Does Not Open</span>
+          <span class="acc-chevron">⌄</span>
+        </button>
+        <div class="acc-body"><ul>
+          <li>The download may be incomplete — try downloading again.</li>
+          <li>A PDF viewer may not be installed on your device.</li>
+          <li>Clear your browser cache and retry.</li>
+        </ul></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span class="icon-wrap"><span class="prob-icon">🖨</span>Printer Is Not Responding</span>
+          <span class="acc-chevron">⌄</span>
+        </button>
+        <div class="acc-body"><ul>
+          <li>Check that the printer is connected and powered on.</li>
+          <li>Make sure ink and paper are loaded properly.</li>
+          <li>Update printer drivers and test with another document first.</li>
+        </ul></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span class="icon-wrap"><span class="prob-icon">⚙</span>Portal Loading Slowly</span>
+          <span class="acc-chevron">⌄</span>
+        </button>
+        <div class="acc-body"><ul>
+          <li>Heavy website traffic — try during off-peak hours.</li>
+          <li>A weak internet connection may cause delays.</li>
+          <li>Try refreshing the page or switching to a different browser.</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips">
+  <div class="container">
+    <p class="section-label">Best Practices</p>
+    <h2>Tips for Managing Your Receipts</h2>
+    <p class="lead">Organizing payroll documents properly saves time and makes future retrieval easier.</p>
+    <div class="tips-list">
+      <div class="tip-row"><div class="tip-num">1</div><p>Save receipts organized by year and month</p></div>
+      <div class="tip-row"><div class="tip-num">2</div><p>Create backup copies of important documents</p></div>
+      <div class="tip-row"><div class="tip-num">3</div><p>Use secure cloud storage for digital files</p></div>
+      <div class="tip-row"><div class="tip-num">4</div><p>Print important payroll periods for physical records</p></div>
+      <div class="tip-row"><div class="tip-num">5</div><p>Never delete official payroll documents</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY USE MI PORTAL FONE -->
+<section id="why">
+  <div class="container">
+    <p class="section-label">Benefits</p>
+    <h2>Why Employees Prefer Mi Portal FONE</h2>
+    <p class="lead">The portal simplifies payroll access for SEP employees with these key advantages.</p>
+    <div class="card-grid">
+      <div class="feat-card"><div class="icon-circle">📅</div><h4>Download Anytime</h4><p>Access your receipts 24/7 from any device without time restrictions.</p></div>
+      <div class="feat-card"><div class="icon-circle">🏠</div><h4>No Office Visits</h4><p>Avoid traveling to administrative offices — handle everything online.</p></div>
+      <div class="feat-card"><div class="icon-circle">🔍</div><h4>Quick History Access</h4><p>View and download payment history from multiple pay periods easily.</p></div>
+      <div class="feat-card"><div class="icon-circle">🔄</div><h4>Recover Documents</h4><p>Lost a receipt? Retrieve any past payroll document directly online.</p></div>
+      <div class="feat-card"><div class="icon-circle">🔒</div><h4>Secure Management</h4><p>Manage your payroll information securely with your own credentials.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section id="security">
+  <div class="container">
+    <p class="section-label">Account Protection</p>
+    <h2>Security Tips</h2>
+    <p class="lead">Your payment receipts contain sensitive financial information. Keep your account safe.</p>
+    <div class="security-grid">
+      <div class="sec-card"><div class="s-icon">🌐</div><div><h4>Use the Official Portal Only</h4><p>Always access from <strong>fonemiportalsep.com.mx</strong> and no other site.</p></div></div>
+      <div class="sec-card"><div class="s-icon">💻</div><div><h4>Avoid Public Computers</h4><p>Never log in from shared or public devices.</p></div></div>
+      <div class="sec-card"><div class="s-icon">🚪</div><div><h4>Always Log Out</h4><p>After each session, properly log out of the portal.</p></div></div>
+      <div class="sec-card"><div class="s-icon">🔑</div><div><h4>Keep Your Password Private</h4><p>Never share your CURP or password with anyone.</p></div></div>
+      <div class="sec-card"><div class="s-icon">🔄</div><div><h4>Update Credentials Regularly</h4><p>Change your password periodically to prevent unauthorized access.</p></div></div>
+    </div>
+    <div class="conclusion">
+      <h3>Ready to Print Your Payment Receipt?</h3>
+      <p>Printing your payment receipt from Mi Portal FONE is a simple process. Log in with your CURP and password, find your receipt, download the PDF, and print it. Keep your account secure and your receipts organized.</p>
+      <a href="https://fonemiportalsep.com.mx" target="_blank" rel="noopener" class="btn-white">Visit Mi Portal FONE &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Mi Portal FONE SEP</h3>
+        <p>An independent guide to help Mexican education employees access and print their payroll receipts from the official SEP portal.</p>
+      </div>
+      <div class="footer-nav">
+        <h4>Quick Navigation</h4>
+        <ul>
+          <li><a href="#what-is">What Is a Payment Receipt?</a></li>
+          <li><a href="#requirements">Requirements</a></li>
+          <li><a href="#steps">Step-by-Step Guide</a></li>
+          <li><a href="#problems">Common Problems</a></li>
+          <li><a href="#tips">Tips</a></li>
+          <li><a href="#why">Why Use Mi Portal FONE?</a></li>
+          <li><a href="#security">Security Tips</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav">
+        <h4>Official Resource</h4>
+        <ul>
+          <li><a href="https://fonemiportalsep.com.mx" target="_blank" rel="noopener">Mi Portal FONE SEP</a></li>
+          <li><a href="https://educationalhub.codeberg.page/fonesep/" target="_blank" rel="noopener">Educational Hub — FONE SEP</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Mi Portal FONE SEP Guide. This is an informational guide and is not affiliated with the Mexican government or SEP.
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleAcc(btn) {
+    const item = btn.closest('.acc-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+
+</body>
+</html>
